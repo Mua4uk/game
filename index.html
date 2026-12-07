@@ -82,34 +82,19 @@
       </div>
     </section>
 
-    <!-- БЛОК БЛАГОДАРНОСТИ -->
+        <!-- БЛОК БЛАГОДАРНОСТИ ЧЕРЕЗ TELEGRAM -->
     <section class="game-card thanks-card" id="thanks">
       <h2>❤️ Понравились игры?</h2>
       <p class="description thanks-desc">
-        Нажми на кнопку ниже, чтобы отправить автору благодарность! При желании можешь указать своё имя или пожелание.
+        Нажми на кнопку ниже, чтобы перейти в Telegram-бота и отправить благодарность или отзыв автору!
       </p>
 
-      <form action="https://formsubmit.co" method="POST">
-        <input type="hidden" name="_subject" value="Новая благодарность с сайта игр!">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="Сообщение" value="пользователь отблагодарил вас">
-
-        <div class="thanks-input-box">
-          <input
-            type="text"
-            name="Пожелание"
-            class="thanks-input"
-            placeholder="Твоё имя или отзыв (необязательно)"
-          >
-        </div>
-
-        <button type="submit" id="thanks-btn" class="thanks-btn">
-          💖 Благодарность (<span id="thanks-count">0</span>)
-        </button>
-      </form>
+      <a
+        href="https://t.me"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tg-thanks-btn"
+      >
+        ✈️ Написать в Telegram-бота
+      </a>
     </section>
-  </main>
-
-  <script src="script.js"></script>
-</body>
-</html>
