@@ -249,39 +249,9 @@ button:hover {
   margin-top: 10px;
 }
 
-.thanks-input-box {
-  margin: 15px auto;
-  max-width: 340px;
-}
-
-.thanks-input {
-  width: 100%;
-  padding: 10px;
-  border-radius: 6px;
-  border: 2px solid #2b3344;
-  background: #12151c;
-  color: white;
-  font-size: 15px;
-  text-align: center;
-}
-
-.thanks-input:focus {
-  outline: none;
-  border-color: #06d6a0;
-}
-
-.thanks-btn {
-  background-color: #06d6a0;
-  color: #12151c;
-}
-
-.thanks-btn:hover {
-  background-color: #2ce8b5;
-}
-
 .tg-thanks-btn {
   display: inline-block;
-  margin-top: 15px;
+  margin-top: 10px;
   background-color: #2aabee;
   color: #ffffff;
   text-decoration: none;
