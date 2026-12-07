@@ -229,18 +229,3 @@ document.getElementById('btn-start-3').addEventListener('click', function () {
   startTimer(3);
   showNextProblem();
 });
-
-// --- СЧЁТЧИК БЛАГОДАРНОСТИ ---
-const thanksCountEl = document.getElementById('thanks-count');
-let thanksCount = parseInt(localStorage.getItem('site_thanks_count'), 10) || 0;
-if (thanksCountEl) {
-  thanksCountEl.textContent = thanksCount;
-}
-
-const thanksBtn = document.getElementById('thanks-btn');
-if (thanksBtn) {
-  thanksBtn.addEventListener('click', function () {
-    thanksCount++;
-    localStorage.setItem('site_thanks_count', thanksCount);
-  });
-}
