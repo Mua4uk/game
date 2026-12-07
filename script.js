@@ -33,7 +33,6 @@ function togglePause(gameId) {
   const area = document.getElementById('area' + gameId);
 
   if (!t.isPaused) {
-    // Ставим на паузу
     clearInterval(t.interval);
     t.elapsedBeforePause += performance.now() - t.startTime;
     t.isPaused = true;
@@ -45,7 +44,6 @@ function togglePause(gameId) {
     overlay.textContent = '⏸ ИГРА НА ПАУЗЕ';
     area.appendChild(overlay);
   } else {
-    // Снимаем с паузы
     t.startTime = performance.now();
     t.isPaused = false;
     pauseBtn.textContent = 'Пауза';
@@ -58,7 +56,6 @@ function togglePause(gameId) {
       document.getElementById('timer' + gameId).textContent = total.toFixed(2);
     }, 30);
 
-    // Возвращаем фокус в поле ввода для 3-й игры
     if (gameId === 3) {
       const input = area.querySelector('input');
       if (input) input.focus();
@@ -87,7 +84,6 @@ function stopTimer(gameId) {
   return finalTime;
 }
 
-// Привязываем кнопки паузы
 document.getElementById('btn-pause-1').addEventListener('click', function () { togglePause(1); });
 document.getElementById('btn-pause-2').addEventListener('click', function () { togglePause(2); });
 document.getElementById('btn-pause-3').addEventListener('click', function () { togglePause(3); });
