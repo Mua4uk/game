@@ -230,54 +230,17 @@ document.getElementById('btn-start-3').addEventListener('click', function () {
   showNextProblem();
 });
 
-// --- ОТПРАВКА БЛАГОДАРНОСТИ НА ПОЧТУ И СЧЁТЧИК ---
+// --- СЧЁТЧИК БЛАГОДАРНОСТИ ---
 const thanksCountEl = document.getElementById('thanks-count');
 let thanksCount = parseInt(localStorage.getItem('site_thanks_count'), 10) || 0;
-thanksCountEl.textContent = thanksCount;
+if (thanksCountEl) {
+  thanksCountEl.textContent = thanksCount;
+}
 
-document.getElementById('thanks-btn').addEventListener('click', function () {
-  const btn = this;
-  const status = document.getElementById('thanks-status');
-  const noteInput = document.getElementById('thanks-note');
-  const userNote = noteInput.value.trim();
-
-  btn.disabled = true;
-  btn.textContent = 'Отправка...';
-
-  // Формируем текст сообщения для почты
-  const emailMessage = userNote
-    ? 'пользователь отблагодарил вас. Сообщение: ' + userNote
-    : 'пользователь отблагодарил вас';
-
-  fetch('https://formsubmit.co', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify({
-      _subject: 'Новая благодарность с сайта игр!',
-      message: emailMessage
-    })
-  })
-    .then(function (response) {
-      if (response.ok) {
-        thanksCount++;
-        localStorage.setItem('site_thanks_count', thanksCount);
-
-        btn.innerHTML = '✅ Отправлено! (<span id="thanks-count">' + thanksCount + '</span>)';
-        noteInput.value = '';
-        noteInput.disabled = true;
-        status.style.color = '#06d6a0';
-        status.textContent = 'Спасибо! Твоя благодарность отправлена автору.';
-      } else {
-        throw new Error('Ошибка отправки');
-      }
-    })
-    .catch(function () {
-      btn.disabled = false;
-      btn.innerHTML = '💖 Благодарность (<span id="thanks-count">' + thanksCount + '</span>)';
-      status.style.color = '#ef476f';
-      status.textContent = 'Не удалось отправить. Попробуй ещё раз.';
-    });
-});
+const thanksBtn = document.getElementById('thanks-btn');
+if (thanksBtn) {
+  thanksBtn.addEventListener('click', function () {
+    thanksCount++;
+    localStorage.setItem('site_thanks_count', thanksCount);
+  });
+}
