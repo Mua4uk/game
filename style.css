@@ -184,3 +184,8 @@ button:hover {
   color: #06d6a0;
   font-size: 18px;
 }
+
+.num-btn.error {
+  background-color: #ef476f;
+  color: white;
+}
