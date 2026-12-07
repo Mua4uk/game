@@ -1,0 +1,156 @@
+const timers = {
+  1: { interval: null, startTime: 0, best: null },
+  2: { interval: null, startTime: 0, best: null },
+  3: { interval: null, startTime: 0, best: null }
+};
+
+function startTimer(gameId) {
+  clearInterval(timers[gameId].interval);
+  timers[gameId].startTime = performance.now();
+  timers[gameId].interval = setInterval(function () {
+    const elapsed = (performance.now() - timers[gameId].startTime) / 1000;
+    document.getElementById('timer' + gameId).textContent = elapsed.toFixed(2);
+  }, 30);
+}
+
+function stopTimer(gameId) {
+  clearInterval(timers[gameId].interval);
+  const finalTime = ((performance.now() - timers[gameId].startTime) / 1000).toFixed(2);
+  document.getElementById('timer' + gameId).textContent = finalTime;
+
+  if (timers[gameId].best === null || parseFloat(finalTime) < parseFloat(timers[gameId].best)) {
+    timers[gameId].best = finalTime;
+    document.getElementById('best' + gameId).textContent = finalTime + ' с';
+  }
+  return finalTime;
+}
+
+// --- ИГРА 1: КЛИКЕР ---
+document.getElementById('btn-start-1').addEventListener('click', function () {
+  let clicks = 0;
+  const targetClicks = 15;
+  const area = document.getElementById('area1');
+  area.textContent = '';
+
+  const btn = document.createElement('button');
+  btn.id = 'clicker-btn';
+  btn.textContent = 'Жми! (0/' + targetClicks + ')';
+
+  btn.addEventListener('click', function () {
+    clicks++;
+    if (clicks < targetClicks) {
+      btn.textContent = 'Жми! (' + clicks + '/' + targetClicks + ')';
+    } else {
+      const time = stopTimer(1);
+      area.textContent = '';
+      const msg = document.createElement('p');
+      msg.className = 'status-text';
+      msg.textContent = '🎉 Готово! 15 кликов за ' + time + ' сек!';
+      area.appendChild(msg);
+    }
+  });
+
+  area.appendChild(btn);
+  startTimer(1);
+});
+
+// --- ИГРА 2: ЧИСЛА ПО ПОРЯДКУ ---
+document.getElementById('btn-start-2').addEventListener('click', function () {
+  let currentNumber = 1;
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function () {
+    return Math.random() - 0.5;
+  });
+
+  const area = document.getElementById('area2');
+  area.textContent = '';
+
+  const grid = document.createElement('div');
+  grid.className = 'grid-numbers';
+
+  numbers.forEach(function (num) {
+    const btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = num;
+
+    btn.addEventListener('click', function () {
+      if (num === currentNumber) {
+        btn.classList.add('done');
+        currentNumber++;
+        if (currentNumber > 9) {
+          const time = stopTimer(2);
+          area.textContent = '';
+          const msg = document.createElement('p');
+          msg.className = 'status-text';
+          msg.textContent = '🎉 Отлично! Все числа собраны за ' + time + ' сек!';
+          area.appendChild(msg);
+        }
+      }
+    });
+
+    grid.appendChild(btn);
+  });
+
+  area.appendChild(grid);
+  startTimer(2);
+});
+
+// --- ИГРА 3: БЫСТРЫЙ СЧЁТ ---
+document.getElementById('btn-start-3').addEventListener('click', function () {
+  let mathCount = 0;
+  const totalExamples = 5;
+  const area = document.getElementById('area3');
+
+  function showNextProblem() {
+    area.textContent = '';
+    const a = Math.floor(Math.random() * 15) + 1;
+    const b = Math.floor(Math.random() * 15) + 1;
+    const correctAnswer = a + b;
+
+    const title = document.createElement('p');
+    title.textContent = 'Пример ' + (mathCount + 1) + ' из ' + totalExamples + ': ' + a + ' + ' + b + ' = ?';
+
+    const box = document.createElement('div');
+    box.className = 'math-box';
+
+    const input = document.createElement('input');
+    input.type = 'number';
+
+    const submitBtn = document.createElement('button');
+    submitBtn.textContent = 'Ответить';
+
+    function checkAnswer() {
+      const userVal = parseInt(input.value, 10);
+      if (userVal === correctAnswer) {
+        mathCount++;
+        if (mathCount < totalExamples) {
+          showNextProblem();
+        } else {
+          const time = stopTimer(3);
+          area.textContent = '';
+          const msg = document.createElement('p');
+          msg.className = 'status-text';
+          msg.textContent = '🎉 Супер! 5 примеров решены за ' + time + ' сек!';
+          area.appendChild(msg);
+        }
+      } else {
+        input.style.borderColor = '#ef476f';
+      }
+    }
+
+    submitBtn.addEventListener('click', checkAnswer);
+    input.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        checkAnswer();
+      }
+    });
+
+    box.appendChild(input);
+    box.appendChild(submitBtn);
+    area.appendChild(title);
+    area.appendChild(box);
+    input.focus();
+  }
+
+  startTimer(3);
+  showNextProblem();
+});

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мини-игры с таймером</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>🎮 Игровой портал</h1>
+    <nav>
+      <a href="#game1">1. Скоростной кликер</a>
+      <a href="#game2">2. Числа по порядку</a>
+      <a href="#game3">3. Быстрый счёт</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ИГРА 1 -->
+    <section class="game-card" id="game1">
+      <div class="game-header">
+        <h2>1. Скоростной кликер</h2>
+        <div class="timers">
+          <div class="timer-badge">⏱ Время: <span id="timer1">0.00</span> с</div>
+          <div class="best-badge">🏆 Рекорд: <span id="best1">—</span></div>
+        </div>
+      </div>
+      <p class="description">
+        <b>Описание:</b> Проверь скорость пальцев! Нажми «Начать игру», а затем кликни по красной кнопке <b>15 раз</b> как можно быстрее.
+      </p>
+      <button id="btn-start-1">Начать игру</button>
+      <div class="game-area" id="area1">
+        <p class="hint">Нажми «Начать игру», чтобы появилась кнопка</p>
+      </div>
+    </section>
+
+    <!-- ИГРА 2 -->
+    <section class="game-card" id="game2">
+      <div class="game-header">
+        <h2>2. Числа по порядку (1–9)</h2>
+        <div class="timers">
+          <div class="timer-badge">⏱ Время: <span id="timer2">0.00</span> с</div>
+          <div class="best-badge">🏆 Рекорд: <span id="best2">—</span></div>
+        </div>
+      </div>
+      <p class="description">
+        <b>Описание:</b> Игра на внимательность. Нажимай на перемешанные числа строго по порядку от <b>1 до 9</b>.
+      </p>
+      <button id="btn-start-2">Начать игру</button>
+      <div class="game-area" id="area2">
+        <p class="hint">Нажми «Начать игру», чтобы сгенерировать поле</p>
+      </div>
+    </section>
+
+    <!-- ИГРА 3 -->
+    <section class="game-card" id="game3">
+      <div class="game-header">
+        <h2>3. Быстрый счёт</h2>
+        <div class="timers">
+          <div class="timer-badge">⏱ Время: <span id="timer3">0.00</span> с</div>
+          <div class="best-badge">🏆 Рекорд: <span id="best3">—</span></div>
+        </div>
+      </div>
+      <p class="description">
+        <b>Описание:</b> Математическая разминка. Реши <b>5 простых примеров</b> подряд. Вводи ответ и нажимай Enter или кнопку «Ответить».
+      </p>
+      <button id="btn-start-3">Начать игру</button>
+      <div class="game-area" id="area3">
+        <p class="hint">Нажми «Начать игру», чтобы получить первый пример</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
