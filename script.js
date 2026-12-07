@@ -1,29 +1,96 @@
 const timers = {
-  1: { interval: null, startTime: 0, best: null },
-  2: { interval: null, startTime: 0, best: null },
-  3: { interval: null, startTime: 0, best: null }
+  1: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null },
+  2: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null },
+  3: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null }
 };
 
 function startTimer(gameId) {
-  clearInterval(timers[gameId].interval);
-  timers[gameId].startTime = performance.now();
-  timers[gameId].interval = setInterval(function () {
-    const elapsed = (performance.now() - timers[gameId].startTime) / 1000;
-    document.getElementById('timer' + gameId).textContent = elapsed.toFixed(2);
+  const t = timers[gameId];
+  clearInterval(t.interval);
+  t.elapsedBeforePause = 0;
+  t.isRunning = true;
+  t.isPaused = false;
+  t.startTime = performance.now();
+
+  const pauseBtn = document.getElementById('btn-pause-' + gameId);
+  pauseBtn.disabled = false;
+  pauseBtn.textContent = 'Пауза';
+
+  const oldOverlay = document.getElementById('overlay-' + gameId);
+  if (oldOverlay) oldOverlay.remove();
+
+  t.interval = setInterval(function () {
+    const total = (t.elapsedBeforePause + (performance.now() - t.startTime)) / 1000;
+    document.getElementById('timer' + gameId).textContent = total.toFixed(2);
   }, 30);
 }
 
+function togglePause(gameId) {
+  const t = timers[gameId];
+  if (!t.isRunning) return;
+
+  const pauseBtn = document.getElementById('btn-pause-' + gameId);
+  const area = document.getElementById('area' + gameId);
+
+  if (!t.isPaused) {
+    // Ставим на паузу
+    clearInterval(t.interval);
+    t.elapsedBeforePause += performance.now() - t.startTime;
+    t.isPaused = true;
+    pauseBtn.textContent = 'Продолжить';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'pause-overlay';
+    overlay.id = 'overlay-' + gameId;
+    overlay.textContent = '⏸ ИГРА НА ПАУЗЕ';
+    area.appendChild(overlay);
+  } else {
+    // Снимаем с паузы
+    t.startTime = performance.now();
+    t.isPaused = false;
+    pauseBtn.textContent = 'Пауза';
+
+    const overlay = document.getElementById('overlay-' + gameId);
+    if (overlay) overlay.remove();
+
+    t.interval = setInterval(function () {
+      const total = (t.elapsedBeforePause + (performance.now() - t.startTime)) / 1000;
+      document.getElementById('timer' + gameId).textContent = total.toFixed(2);
+    }, 30);
+
+    // Возвращаем фокус в поле ввода для 3-й игры
+    if (gameId === 3) {
+      const input = area.querySelector('input');
+      if (input) input.focus();
+    }
+  }
+}
+
 function stopTimer(gameId) {
-  clearInterval(timers[gameId].interval);
-  const finalTime = ((performance.now() - timers[gameId].startTime) / 1000).toFixed(2);
+  const t = timers[gameId];
+  clearInterval(t.interval);
+  const totalMs = t.isPaused ? t.elapsedBeforePause : t.elapsedBeforePause + (performance.now() - t.startTime);
+  const finalTime = (totalMs / 1000).toFixed(2);
+
+  t.isRunning = false;
+  t.isPaused = false;
   document.getElementById('timer' + gameId).textContent = finalTime;
 
-  if (timers[gameId].best === null || parseFloat(finalTime) < parseFloat(timers[gameId].best)) {
-    timers[gameId].best = finalTime;
+  const pauseBtn = document.getElementById('btn-pause-' + gameId);
+  pauseBtn.disabled = true;
+  pauseBtn.textContent = 'Пауза';
+
+  if (t.best === null || parseFloat(finalTime) < parseFloat(t.best)) {
+    t.best = finalTime;
     document.getElementById('best' + gameId).textContent = finalTime + ' с';
   }
   return finalTime;
 }
+
+// Привязываем кнопки паузы
+document.getElementById('btn-pause-1').addEventListener('click', function () { togglePause(1); });
+document.getElementById('btn-pause-2').addEventListener('click', function () { togglePause(2); });
+document.getElementById('btn-pause-3').addEventListener('click', function () { togglePause(3); });
 
 // --- ИГРА 1: КЛИКЕР ---
 document.getElementById('btn-start-1').addEventListener('click', function () {
@@ -74,7 +141,6 @@ document.getElementById('btn-start-2').addEventListener('click', function () {
 
     btn.addEventListener('click', function () {
       if (num === currentNumber) {
-        // Правильное число
         btn.classList.add('done');
         currentNumber++;
 
@@ -87,14 +153,12 @@ document.getElementById('btn-start-2').addEventListener('click', function () {
           area.appendChild(msg);
         }
       } else {
-        // Ошибка: сбрасываем прогресс на начало
         currentNumber = 1;
         const allButtons = grid.querySelectorAll('.num-btn');
         allButtons.forEach(function (b) {
           b.classList.remove('done');
         });
 
-        // Короткая красная вспышка на ошибочной кнопке
         btn.classList.add('error');
         setTimeout(function () {
           btn.classList.remove('error');
@@ -108,7 +172,6 @@ document.getElementById('btn-start-2').addEventListener('click', function () {
   area.appendChild(grid);
   startTimer(2);
 });
-
 
 // --- ИГРА 3: БЫСТРЫЙ СЧЁТ ---
 document.getElementById('btn-start-3').addEventListener('click', function () {
