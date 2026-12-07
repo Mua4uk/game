@@ -278,3 +278,24 @@ button:hover {
 .thanks-btn:hover {
   background-color: #2ce8b5;
 }
+
+.tg-thanks-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background-color: #2aabee;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.tg-thanks-btn:hover {
+  background-color: #229ed9;
+}
+
+.tg-thanks-btn:active {
+  transform: scale(0.97);
+}
