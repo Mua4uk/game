@@ -1,8 +1,16 @@
 const timers = {
-  1: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null },
-  2: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null },
-  3: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: null }
+  1: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: localStorage.getItem('best1') },
+  2: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: localStorage.getItem('best2') },
+  3: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: localStorage.getItem('best3') },
+  4: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: localStorage.getItem('best4') },
+  5: { interval: null, startTime: 0, elapsedBeforePause: 0, isRunning: false, isPaused: false, best: localStorage.getItem('best5') }
 };
+
+for (let i = 1; i <= 5; i++) {
+  if (timers[i].best !== null) {
+    document.getElementById('best' + i).textContent = timers[i].best + ' с';
+  }
+}
 
 function startTimer(gameId) {
   const t = timers[gameId];
@@ -79,13 +87,16 @@ function stopTimer(gameId) {
 
   if (t.best === null || parseFloat(finalTime) < parseFloat(t.best)) {
     t.best = finalTime;
+    localStorage.setItem('best' + gameId, finalTime);
     document.getElementById('best' + gameId).textContent = finalTime + ' с';
   }
   return finalTime;
 }
-document.getElementById('btn-pause-1').addEventListener('click', function () { togglePause(1); });
-document.getElementById('btn-pause-2').addEventListener('click', function () { togglePause(2); });
-document.getElementById('btn-pause-3').addEventListener('click', function () { togglePause(3); });
+for (let i = 1; i <= 5; i++) {
+  document.getElementById('btn-pause-' + i).addEventListener('click', function () {
+    togglePause(i);
+  });
+}
 
 // --- ИГРА 1: КЛИКЕР ---
 document.getElementById('btn-start-1').addEventListener('click', function () {
@@ -217,9 +228,7 @@ document.getElementById('btn-start-3').addEventListener('click', function () {
 
     submitBtn.addEventListener('click', checkAnswer);
     input.addEventListener('keydown', function (event) {
-      if (event.key === 'Enter') {
-        checkAnswer();
-      }
+      if (event.key === 'Enter') checkAnswer();
     });
 
     box.appendChild(input);
@@ -231,4 +240,113 @@ document.getElementById('btn-start-3').addEventListener('click', function () {
 
   startTimer(3);
   showNextProblem();
+});
+
+// --- ИГРА 4: ТЕСТ РЕАКЦИИ (1 РАУНД) ---
+document.getElementById('btn-start-4').addEventListener('click', function () {
+  let state = 'waiting';
+  let waitTimeout = null;
+  const area = document.getElementById('area4');
+  document.getElementById('timer4').textContent = '0.00';
+
+  function startRound() {
+    clearTimeout(waitTimeout);
+    area.textContent = '';
+    state = 'waiting';
+
+    const box = document.createElement('div');
+    box.className = 'reaction-box reaction-wait';
+    box.textContent = 'Жди зелёный сигнал...';
+
+    const delay = Math.floor(Math.random() * 2000) + 1500;
+    waitTimeout = setTimeout(function () {
+      state = 'ready';
+      box.className = 'reaction-box reaction-go';
+      box.textContent = 'ЖМИ СЕЙЧАС!';
+      startTimer(4);
+    }, delay);
+
+    box.addEventListener('click', function () {
+      if (state === 'waiting') {
+        clearTimeout(waitTimeout);
+        box.textContent = 'Фальстарт! Пробуем заново...';
+        setTimeout(startRound, 800);
+      } else if (state === 'ready') {
+        const time = stopTimer(4);
+        area.textContent = '';
+        const msg = document.createElement('p');
+        msg.className = 'status-text';
+        msg.textContent = '🎉 Твоя реакция: ' + time + ' сек!';
+        area.appendChild(msg);
+      }
+    });
+
+    area.appendChild(box);
+  }
+
+  startRound();
+});
+// --- ИГРА 5: НАЙДИ ПАРУ ---
+document.getElementById('btn-start-5').addEventListener('click', function () {
+  const icons = ['🚀', '🎮', '💎', '🔥', '⚡', '🎯'];
+  const cards = icons.concat(icons).sort(function () {
+    return Math.random() - 0.5;
+  });
+
+  let flipped = [];
+  let matchedCount = 0;
+  let lockBoard = false;
+  const area = document.getElementById('area5');
+  area.textContent = '';
+
+  const grid = document.createElement('div');
+  grid.className = 'memory-grid';
+
+  cards.forEach(function (icon) {
+    const card = document.createElement('button');
+    card.className = 'memory-card';
+    card.textContent = icon;
+
+    card.addEventListener('click', function () {
+      if (lockBoard || card.classList.contains('open') || card.classList.contains('matched')) return;
+
+      card.classList.add('open');
+      flipped.push(card);
+
+      if (flipped.length === 2) {
+        lockBoard = true;
+        const first = flipped[0];
+        const second = flipped[1];
+
+        if (first.textContent === second.textContent) {
+          first.classList.add('matched');
+          second.classList.add('matched');
+          matchedCount++;
+          flipped = [];
+          lockBoard = false;
+
+          if (matchedCount === icons.length) {
+            const time = stopTimer(5);
+            area.textContent = '';
+            const msg = document.createElement('p');
+            msg.className = 'status-text';
+            msg.textContent = '🎉 Все пары найдены за ' + time + ' сек!';
+            area.appendChild(msg);
+          }
+        } else {
+          setTimeout(function () {
+            first.classList.remove('open');
+            second.classList.remove('open');
+            flipped = [];
+            lockBoard = false;
+          }, 600);
+        }
+      }
+    });
+
+    grid.appendChild(card);
+  });
+
+  area.appendChild(grid);
+  startTimer(5);
 });

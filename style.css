@@ -76,7 +76,6 @@ main {
 .game-header h2 {
   color: #66b3ff;
 }
-
 .timers {
   display: flex;
   gap: 12px;
@@ -166,7 +165,6 @@ button:hover {
   color: #ffd166;
   z-index: 10;
 }
-
 .hint {
   color: #6c7893;
 }
@@ -238,6 +236,55 @@ button:hover {
   color: #06d6a0;
   font-size: 18px;
   text-align: center;
+}
+
+/* Игра 4: Тест реакции */
+.reaction-box {
+  width: 100%;
+  height: 130px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+  color: white;
+}
+
+.reaction-wait {
+  background-color: #ef476f;
+}
+
+.reaction-go {
+  background-color: #06d6a0;
+  color: #12151c;
+}
+/* Игра 5: Найди пару */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 65px);
+  gap: 10px;
+}
+
+.memory-card {
+  height: 65px;
+  font-size: 28px;
+  background-color: #2b3344;
+  color: transparent;
+  padding: 0;
+}
+
+.memory-card.open,
+.memory-card.matched {
+  background-color: #3b465e;
+  color: white;
+  pointer-events: none;
+}
+
+.memory-card.matched {
+  background-color: #06d6a0;
 }
 
 /* Блок благодарности */
