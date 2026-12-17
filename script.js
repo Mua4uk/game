@@ -83,7 +83,6 @@ function stopTimer(gameId) {
   }
   return finalTime;
 }
-
 document.getElementById('btn-pause-1').addEventListener('click', function () { togglePause(1); });
 document.getElementById('btn-pause-2').addEventListener('click', function () { togglePause(2); });
 document.getElementById('btn-pause-3').addEventListener('click', function () { togglePause(3); });
@@ -120,55 +119,59 @@ document.getElementById('btn-start-1').addEventListener('click', function () {
 // --- ИГРА 2: ЧИСЛА ПО ПОРЯДКУ ---
 document.getElementById('btn-start-2').addEventListener('click', function () {
   let currentNumber = 1;
-  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function () {
-    return Math.random() - 0.5;
-  });
-
   const area = document.getElementById('area2');
-  area.textContent = '';
 
-  const grid = document.createElement('div');
-  grid.className = 'grid-numbers';
-
-  numbers.forEach(function (num) {
-    const btn = document.createElement('button');
-    btn.className = 'num-btn';
-    btn.textContent = num;
-
-    btn.addEventListener('click', function () {
-      if (num === currentNumber) {
-        btn.classList.add('done');
-        currentNumber++;
-
-        if (currentNumber > 9) {
-          const time = stopTimer(2);
-          area.textContent = '';
-          const msg = document.createElement('p');
-          msg.className = 'status-text';
-          msg.textContent = '🎉 Отлично! Все числа собраны за ' + time + ' сек!';
-          area.appendChild(msg);
-        }
-      } else {
-        currentNumber = 1;
-        const allButtons = grid.querySelectorAll('.num-btn');
-        allButtons.forEach(function (b) {
-          b.classList.remove('done');
-        });
-
-        btn.classList.add('error');
-        setTimeout(function () {
-          btn.classList.remove('error');
-        }, 300);
-      }
+  function renderGrid() {
+    const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(function () {
+      return Math.random() - 0.5;
     });
 
-    grid.appendChild(btn);
-  });
+    area.textContent = '';
+    const grid = document.createElement('div');
+    grid.className = 'grid-numbers';
 
-  area.appendChild(grid);
+    numbers.forEach(function (num) {
+      const btn = document.createElement('button');
+      btn.className = 'num-btn';
+      btn.textContent = num;
+
+      btn.addEventListener('click', function () {
+        if (num === currentNumber) {
+          btn.classList.add('done');
+          currentNumber++;
+
+          if (currentNumber > 9) {
+            const time = stopTimer(2);
+            area.textContent = '';
+            const msg = document.createElement('p');
+            msg.className = 'status-text';
+            msg.textContent = '🎉 Отлично! Все числа собраны за ' + time + ' сек!';
+            area.appendChild(msg);
+          }
+        } else {
+          currentNumber = 1;
+          btn.classList.add('error');
+
+          const allButtons = grid.querySelectorAll('.num-btn');
+          allButtons.forEach(function (b) {
+            b.style.pointerEvents = 'none';
+          });
+
+          setTimeout(function () {
+            renderGrid();
+          }, 300);
+        }
+      });
+
+      grid.appendChild(btn);
+    });
+
+    area.appendChild(grid);
+  }
+
+  renderGrid();
   startTimer(2);
 });
-
 // --- ИГРА 3: БЫСТРЫЙ СЧЁТ ---
 document.getElementById('btn-start-3').addEventListener('click', function () {
   let mathCount = 0;
